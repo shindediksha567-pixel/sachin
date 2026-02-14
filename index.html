@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Sachoo ❤️</title>
+<style>
+body{
+  background:black;
+  color:white;
+  text-align:center;
+  font-family:Arial;
+  overflow:hidden;
+}
+button{
+  padding:10px 20px;
+  margin:10px;
+  font-size:18px;
+  cursor:pointer;
+}
+#noBtn{ position:absolute; }
+#heart{
+  display:none;
+  font-size:80px;
+  color:red;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<h2 id="question"></h2>
+
+<div id="buttons">
+  <button id="yesBtn">Yes 😍</button>
+  <button id="noBtn">No 😏</button>
+</div>
+
+<h3 id="response"></h3>
+
+<div id="heart">
+❤️ <br>
+Sachoo, you are my duniya 💖 <br>
+Happy Valentine’s Day ❤️
+</div>
+
+<script>
+let q = 0;
+
+const questions = [
+  "Sachoo, am I your duniya? 💖",
+  "Sachoo, will you buy me chocolates forever? 🍫",
+  "Sachoo, can I irritate you daily without permission? 😜",
+  "Sachoo, do you love me more than cricket? 🏏😂",
+  "Sachoo, will you be mine forever? 💍"
+];
+
+const replies = [
+  "Correct answer Sachoo 😎💖",
+  "Good boy Sachoo 😂🍫",
+  "Deal done Sachoo 😆❤️",
+  "Smart choice Sachoo 😏❤️",
+  "Awwww Sachoo ❤️ I knew it 😘"
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const music = document.getElementById("music");
+
+function loadQuestion(){
+  document.getElementById("question").innerHTML = questions[q];
+  document.getElementById("response").innerHTML = "";
+}
+
+yesBtn.onclick = () => {
+  music.play(); // music starts on first click
+  document.getElementById("response").innerHTML = replies[q];
+  q++;
+  if(q < questions.length){
+    setTimeout(loadQuestion, 1500);
+  } else {
+    document.getElementById("buttons").style.display="none";
+    document.getElementById("heart").style.display="block";
+  }
+};
+
+// 😆 No button runs away
+noBtn.onmouseover = () => {
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 60);
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+};
+
+loadQuestion();
+</script>
+
+</body>
+</html>
